@@ -14,6 +14,7 @@ plugins {
 repositories {
 	maven("https://maven.terraformersmc.com/releases/")
 	maven("https://maven.isxander.dev/releases")
+	maven("https://repo.polyfrost.org/releases/")
 }
 
 // in stonecutter.gradle.kts
@@ -29,6 +30,7 @@ val license: String by project
 val modrinthId: String by project
 val yaclVersion by CommonProperty<String>()
 val javaVersion by CommonProperty<JavaVersion>()
+val modTogglesVersion by CommonProperty<String>()
 val rangedVersion by CommonProperty<Boolean>()
 val maxMc by CommonProperty<String?>()
 val finalFileName by CommonProperty<String>()
@@ -42,6 +44,7 @@ dependencies {
 
 	modApi("com.terraformersmc:modmenu:${property("versions.modMenu")}")
 	modImplementation("dev.isxander:yet-another-config-lib:$yaclVersion")
+	compileOnly("org.polyfrost.oneconfig:mod-toggles:${modTogglesVersion}")
 }
 
 loom {

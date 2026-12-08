@@ -24,6 +24,9 @@
     ],
     "modmenu": [
       "at.yedel.${modId}.utils.${modName}ModMenu"
+    ],
+    "oneconfig:toggle": [
+      "at.yedel.advantimations.utils.AdvantimationsModToggle"
     ]
   },
   "mixins": [

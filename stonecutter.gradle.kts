@@ -1,3 +1,4 @@
+import com.github.javaparser.printer.concretesyntaxmodel.CsmElement.string
 import kotlin.reflect.KProperty
 import kotlin.text.replace
 
@@ -46,6 +47,7 @@ stonecutter parameters {
         val rawVersionProperty = properties.getAs<String>("versions.yacl")
         if (rawVersionProperty.endsWith(loader)) rawVersionProperty else "$rawVersionProperty+${current.project}"
     })
+    val modTogglesVersion by Declare(properties.getAs<String>("versions.modToggles"))
 
     val javaVersion by Declare(run {
         val mc = current.parsed
@@ -67,6 +69,7 @@ stonecutter parameters {
     val modrinthReadme by Declare(rootProject.file("README.md").readText()
         .replace("src/main/resources/$modIcon", modrinthLogoLink)
     )
+
 }
 
 // there is a lot of repetition for publishMods between the two buildscripts, but it's just not worth the effort of deduplicating
