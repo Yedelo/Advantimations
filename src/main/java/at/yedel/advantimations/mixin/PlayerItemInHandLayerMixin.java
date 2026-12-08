@@ -8,11 +8,7 @@ import com.llamalad7.mixinextras.sugar.Local;
 import net.minecraft.client.renderer.entity.layers.PlayerItemInHandLayer;
 import org.objectweb.asm.Opcodes;
 import org.spongepowered.asm.mixin.injection.At;
-/*? >= 1.21.9 {*/
 import net.minecraft.client.renderer.entity.state.AvatarRenderState;
-/*?} else {*/
-//import net.minecraft.client.renderer.entity.state.PlayerRenderState;
-/*?}*/
 import org.spongepowered.asm.mixin.Mixin;
 
 

@@ -1,4 +1,4 @@
-/*? < 1.21.9 || >= 26.2 {*/
+/*? >= 26.2 {*/
 
 package at.yedel.advantimations.mixin;
 
