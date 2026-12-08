@@ -12,12 +12,12 @@
     "FirstPersonRendererMixin",
     //? if >= 26.3
     "FirstPersonHandsAndItemsMixin",
-    /*? < 1.21.9 || >= 26.2 {*/ "EntityRenderDispatcherMixin",
+    /*? >= 26.2 {*/ "EntityRenderDispatcherMixin",
     /*?} else {*//*"LevelRendererMixin",*//*?}*/
     "LivingEntityRendererMixin",
     "MinecraftMixin",
     "PlayerItemInHandLayerMixin",
-    /*? if spear {*/ "SpearAnimationsMixin", /*?}*/
+    "SpearAnimationsMixin",
     "UseCycleMixin"
   ],
   // hello comment
