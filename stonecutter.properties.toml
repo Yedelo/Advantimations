@@ -32,18 +32,3 @@ versioning = "single"
 versions.fabricApi = "0.141.3+1.21.11"
 versions.modMenu = "17.0.0"
 versions.yacl = "3.8.2"
-
-["1.21.9-fabric"]
-versioning = "range"
-mc.max = "1.21.10"
-versions.fabricApi = "0.134.1+1.21.9"
-versions.modMenu = "16.0.1"
-versions.yacl = "3.8.0"
-
-
-["1.21.4-fabric"]
-versioning = "range"
-mc.max = "1.21.8"
-versions.fabricApi = "0.119.4+1.21.4"
-versions.modMenu = "13.0.4"
-versions.yacl = "3.8.2"

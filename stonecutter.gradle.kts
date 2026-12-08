@@ -16,8 +16,6 @@ stonecutter active "26.3-fabric"
 stonecutter parameters {
     val loader = current.project.split("-")[1]
 
-    constants["spear"] = current.parsed >= "1.21.11"
-
     constants {
         match(loader, "fabric", "neoforge")
     }
