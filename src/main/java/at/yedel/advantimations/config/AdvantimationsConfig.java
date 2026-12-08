@@ -89,10 +89,8 @@ public class AdvantimationsConfig {
     @SerialEntry
     public EntityOption cancelBundleAnimation = EntityOption.selfConfiguredOption();
 
-    /*? if spear {*/
     @SerialEntry
     public EntityOption cancelSpearAnimation = EntityOption.selfConfiguredOption();
-    /*?}*/
 
     @SerialEntry
     public EntityOption cancelBowArrowModel = EntityOption.selfConfiguredOption();
@@ -222,14 +220,12 @@ public class AdvantimationsConfig {
                     defaults.cancelBundleAnimation, config.cancelBundleAnimation,
                     ITEM_MODEL_CONFIGURATOR, itemModelCategoryBuilder
                 );
-                /*? if spear {*/
                 EntityOption.createGroup(
                     "Cancel Spear Animation",
                     "Cancel the spear animation for items with component \nconsumable{animation:'spear'}, \nmainly the spear.",
                     defaults.cancelSpearAnimation, config.cancelSpearAnimation,
                     ITEM_MODEL_CONFIGURATOR, itemModelCategoryBuilder
                 );
-                /*?}*/
                 EntityOption.createGroup(
                     "Cancel Bow Arrow Model",
                     "Cancel the arrow in a bow being rendered.",
