@@ -24,6 +24,9 @@ public abstract class PlayerItemInHandLayerMixin {
         at = @At(value = "FIELD", target = "Lnet/minecraft/client/renderer/entity/state/AvatarRenderState;isUsingItem:Z", opcode = Opcodes.GETFIELD)
     )
     private boolean advantimations$cancelSpyglassAnimation(boolean original, @Local(argsOnly = true) AvatarRenderState state) {
-        return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getThirdPersonResult(state, original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getThirdPersonResult(state, original, false);
+        }
+        return original;
     }
 }

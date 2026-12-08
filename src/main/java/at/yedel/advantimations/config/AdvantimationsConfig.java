@@ -3,6 +3,7 @@ package at.yedel.advantimations.config;
 
 
 import dev.isxander.yacl3.api.*;
+import dev.isxander.yacl3.api.controller.BooleanControllerBuilder;
 import dev.isxander.yacl3.config.v2.api.ConfigClassHandler;
 import dev.isxander.yacl3.config.v2.api.SerialEntry;
 import dev.isxander.yacl3.config.v2.api.serializer.GsonConfigSerializerBuilder;
@@ -46,6 +47,9 @@ public class AdvantimationsConfig {
 
     private static final Consumer<EntityOption.Configuration> ITEM_MODEL_CONFIGURATOR = EntityOption.Configuration.PERSPECTIVE_INDEPENDENT_OPTION_CONFIGURATOR.andThen(EntityOption.Configuration::collapsed);
     private static final Consumer<EntityOption.Configuration> THIRD_PERSON_SCALABLE_CONFIGURATOR = EntityOption.Configuration.THIRD_PERSON_OPTION_CONFIGURATOR.andThen(EntityOption.Configuration::canBeScaled); // woah they line up horizontally
+
+    @SerialEntry
+    public boolean enabled = true;
 
     @SerialEntry
     public EntityOption cancelSwings = EntityOption.selfConfiguredOption().scalingMultiplier(0f);
@@ -131,7 +135,19 @@ public class AdvantimationsConfig {
     public static Screen getScreen(Screen parent) {
         return YetAnotherConfigLib.create(HANDLER, (defaults, config, builder) -> {
                 builder.title(Component.literal("Advantimations Config"));
-
+            builder.category(ConfigCategory.createBuilder().name(Component.literal("General"))
+                .option(Option.<Boolean>createBuilder()
+                    .name(Component.literal("Enabled"))
+                    .description(OptionDescription.of(Component.literal("Global toggle for the mod.")))
+                    .binding(
+                        defaults.enabled,
+                        () -> config.enabled,
+                        (enabled) -> config.enabled = enabled
+                    )
+                    .controller(BooleanControllerBuilder::create)
+                    .build()
+                )
+                .build());
                 ConfigCategory.Builder itemModelCategoryBuilder = ConfigCategory.createBuilder()
                     .name(Component.literal("Item Model"))
                     .tooltip(Component.literal("Options for cancelling item models and animations."));

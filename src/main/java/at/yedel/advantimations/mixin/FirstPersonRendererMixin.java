@@ -27,12 +27,15 @@ public abstract class FirstPersonRendererMixin {
         //?}
     )
     private float advantimations$cancelFirstPersonSwings(float original) {
-        return AdvantimationsConfig.getInstance().cancelSwings.getScaledFirstPersonResult(original);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelSwings.getScaledFirstPersonResult(original);
+        }
+        return original;
     }
 
     @ModifyExpressionValue(method = /*? >=26.2 {*/"submitArmWithItem" /*?} else {*//*"renderArmWithItem"*//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/ItemStack;getUseAnimation()Lnet/minecraft/world/item/ItemUseAnimation;"))
     private ItemUseAnimation advantimations$cancelUseAnimations(ItemUseAnimation original) {
-        if (switch (original) {
+        if (AdvantimationsConfig.getInstance().enabled && switch (original) {
             case EAT -> AdvantimationsConfig.getInstance().cancelEatingAnimation.shouldApplyInFirstPerson();
             case DRINK -> AdvantimationsConfig.getInstance().cancelDrinkingAnimation.shouldApplyInFirstPerson();
             case BLOCK -> AdvantimationsConfig.getInstance().cancelBlockingAnimation.shouldApplyInFirstPerson();
@@ -58,12 +61,18 @@ public abstract class FirstPersonRendererMixin {
         //?}
     )
     private boolean advantimations$cancelCrossbowAnimation(boolean original) {
-        return AdvantimationsConfig.getInstance().cancelCrossbowAnimation.getFirstPersonResult(original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelCrossbowAnimation.getFirstPersonResult(original, false);
+        }
+        return original;
     }
 
     @ModifyExpressionValue(method = /*? >=26.2 {*/"submitArmWithItem" /*?} else {*//*"renderArmWithItem"*//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/world/item/CrossbowItem;isCharged(Lnet/minecraft/world/item/ItemStack;)Z"))
     private boolean advantimations$cancelChargedCrossbowAnimation(boolean original) {
-        return AdvantimationsConfig.getInstance().cancelChargedCrossbowAnimation.getFirstPersonResult(original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelChargedCrossbowAnimation.getFirstPersonResult(original, false);
+        }
+        return original;
     }
 
     @ModifyExpressionValue(
@@ -75,7 +84,10 @@ public abstract class FirstPersonRendererMixin {
         //?}
     )
     private boolean advantimations$cancelSpyglassAnimation(boolean original) {
-        return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getFirstPersonResult(original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getFirstPersonResult(original, false);
+        }
+        return original;
     }
 
     @ModifyExpressionValue(
@@ -87,7 +99,10 @@ public abstract class FirstPersonRendererMixin {
         //?}
     )
     private boolean advantimations$cancelRiptideAnimation(boolean original) {
-        return AdvantimationsConfig.getInstance().cancelRiptideAnimation.getFirstPersonResult(original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelRiptideAnimation.getFirstPersonResult(original, false);
+        }
+        return original;
     }
 
     //? if < 26.3 {
@@ -96,7 +111,10 @@ public abstract class FirstPersonRendererMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;" + /^? >=1.21.11 {^/"getItemSwapScale(F)F"/^?} else {^//^"getAttackStrengthScale(F)F"^//^?}^/)
     )
     private float advantimations$cancelAttackCooldownResets(float original) {
-        return AdvantimationsConfig.getInstance().cancelAttackCooldownResets.getFirstPersonResult(original, 1F);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelAttackCooldownResets.getFirstPersonResult(original, 1F);
+        }
+        return original;
     }
 
     @Inject(
@@ -104,7 +122,7 @@ public abstract class FirstPersonRendererMixin {
         at = @At("HEAD"), cancellable = true
     )
     private void advantimations$cancelSlotSwappingResets(ItemStack from, ItemStack to, CallbackInfoReturnable<Boolean> cir) {
-        if (AdvantimationsConfig.getInstance().cancelSlotSwappingResets.shouldApplyInFirstPerson()) {
+        if (AdvantimationsConfig.getInstance().enabled && AdvantimationsConfig.getInstance().cancelSlotSwappingResets.shouldApplyInFirstPerson()) {
             cir.setReturnValue(true);
         }
     }

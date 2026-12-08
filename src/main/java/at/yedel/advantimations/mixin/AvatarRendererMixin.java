@@ -38,6 +38,9 @@ public abstract class AvatarRendererMixin {
         )
     )
     private boolean advantimations$cancelSpyglassAnimation(boolean original, @Local(argsOnly = true) Avatar player) {
-        return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getThirdPersonResult(player.asLivingEntity(), original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getThirdPersonResult(player.asLivingEntity(), original, false);
+        }
+        return original;
     }
 }

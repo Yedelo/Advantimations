@@ -16,6 +16,9 @@ import org.spongepowered.asm.mixin.injection.At;
 public class UseCycleMixin {
     @ModifyExpressionValue(method = "get", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;getUseItemRemainingTicks()I"))
     private int advantimations$cancelBrushingAnimation(int original, @Local LivingEntity holder) {
-        return (int) AdvantimationsConfig.getInstance().cancelBrushingAnimation.getScaledThirdPersonResult(holder, original);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return (int) AdvantimationsConfig.getInstance().cancelBrushingAnimation.getScaledThirdPersonResult(holder, original);
+        }
+        return original;
     }
 }

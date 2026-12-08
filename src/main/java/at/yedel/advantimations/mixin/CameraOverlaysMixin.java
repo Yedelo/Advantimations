@@ -19,7 +19,9 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class CameraOverlaysMixin {
     @ModifyExpressionValue(method = /*? >= 26.1 {*/"extractCameraOverlays"/*?} else {*//*"renderCameraOverlays"*//*?}*/, at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;isScoping()Z"))
     private boolean advantimations$cancelSpyglassAnimation(boolean original) {
-        return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getFirstPersonResult(original, false);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getFirstPersonResult(original, false);
+        }
+        return original;
     }
-
 }

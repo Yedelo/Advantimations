@@ -21,20 +21,23 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class HumanoidModelMixin {
     @Unique
     private HumanoidModel.ArmPose advantimations$cancelItemUseAnimations(HumanoidRenderState state, HumanoidArm arm, HumanoidModel.ArmPose original) {
-        ItemStackRenderState itemState = arm == HumanoidArm.LEFT ? state.leftHandItemState : state.rightHandItemState;
-        HumanoidModel.ArmPose defaultPose = !itemState.isEmpty() ? HumanoidModel.ArmPose.ITEM : HumanoidModel.ArmPose.EMPTY;
-        return switch (original) {
-            case BLOCK -> AdvantimationsConfig.getInstance().cancelBlockingAnimation.getThirdPersonResult(state, original, defaultPose);
-            case BOW_AND_ARROW -> AdvantimationsConfig.getInstance().cancelBowAnimation.getThirdPersonResult(state, original, defaultPose);
-            case THROW_TRIDENT -> AdvantimationsConfig.getInstance().cancelTridentSpearAnimation.getThirdPersonResult(state, original, defaultPose);
-            case CROSSBOW_CHARGE -> AdvantimationsConfig.getInstance().cancelCrossbowAnimation.getThirdPersonResult(state, original, defaultPose);
-            case CROSSBOW_HOLD -> AdvantimationsConfig.getInstance().cancelChargedCrossbowAnimation.getThirdPersonResult(state, original, defaultPose);
-            case SPYGLASS -> AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getThirdPersonResult(state, original, defaultPose);
-            case TOOT_HORN -> AdvantimationsConfig.getInstance().cancelHornTootAnimation.getThirdPersonResult(state, original, defaultPose);
-            case BRUSH -> AdvantimationsConfig.getInstance().cancelBrushingAnimation.getThirdPersonResult(state, original, defaultPose);
-            case SPEAR -> AdvantimationsConfig.getInstance().cancelSpearAnimation.getThirdPersonResult(state, original, defaultPose);
-            default -> original;
-        };
+        if (AdvantimationsConfig.getInstance().enabled) {
+            ItemStackRenderState itemState = arm == HumanoidArm.LEFT ? state.leftHandItemState : state.rightHandItemState;
+            HumanoidModel.ArmPose defaultPose = !itemState.isEmpty() ? HumanoidModel.ArmPose.ITEM : HumanoidModel.ArmPose.EMPTY;
+            return switch (original) {
+                case BLOCK -> AdvantimationsConfig.getInstance().cancelBlockingAnimation.getThirdPersonResult(state, original, defaultPose);
+                case BOW_AND_ARROW -> AdvantimationsConfig.getInstance().cancelBowAnimation.getThirdPersonResult(state, original, defaultPose);
+                case THROW_TRIDENT -> AdvantimationsConfig.getInstance().cancelTridentSpearAnimation.getThirdPersonResult(state, original, defaultPose);
+                case CROSSBOW_CHARGE -> AdvantimationsConfig.getInstance().cancelCrossbowAnimation.getThirdPersonResult(state, original, defaultPose);
+                case CROSSBOW_HOLD -> AdvantimationsConfig.getInstance().cancelChargedCrossbowAnimation.getThirdPersonResult(state, original, defaultPose);
+                case SPYGLASS -> AdvantimationsConfig.getInstance().cancelSpyglassAnimation.getThirdPersonResult(state, original, defaultPose);
+                case TOOT_HORN -> AdvantimationsConfig.getInstance().cancelHornTootAnimation.getThirdPersonResult(state, original, defaultPose);
+                case BRUSH -> AdvantimationsConfig.getInstance().cancelBrushingAnimation.getThirdPersonResult(state, original, defaultPose);
+                case SPEAR -> AdvantimationsConfig.getInstance().cancelSpearAnimation.getThirdPersonResult(state, original, defaultPose);
+                default -> original;
+            };
+        }
+        return original;
     }
 
     @ModifyReceiver(method = "poseLeftArm", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/HumanoidModel$ArmPose;ordinal()I"))
@@ -54,7 +57,7 @@ public abstract class HumanoidModelMixin {
     /*@WrapOperation(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/effects/SpearAnimations;thirdPersonAttackHand(Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V"))
     private <T extends HumanoidRenderState> void advantimations$cancelSpearAnimation(HumanoidModel humanoidModel, HumanoidRenderState state, Operation<Void> original) {
     *///?}
-        if (AdvantimationsConfig.getInstance().cancelSpearAnimation.shouldApplyInThirdPerson(state)) return;
+        if (AdvantimationsConfig.getInstance().enabled && AdvantimationsConfig.getInstance().cancelSpearAnimation.shouldApplyInThirdPerson(state)) return;
         //? if >= 26.3 {
          original.call(model, animation, arm);
         //?} else {

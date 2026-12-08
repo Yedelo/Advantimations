@@ -24,33 +24,36 @@ import org.spongepowered.asm.mixin.injection.At;
 public abstract class IsUsingItemMixin {
     @ModifyExpressionValue(method = "get", at = @At(value = "INVOKE", target = "Lnet/minecraft/world/entity/LivingEntity;isUsingItem()Z"))
     private boolean advantimations$cancelItemUseConditions(boolean original, @Local(argsOnly = true) ItemStack stack, @Local(argsOnly = true) LivingEntity entity, @Local(argsOnly = true) ItemDisplayContext displayContext) {
-        boolean firstPerson = displayContext.firstPerson();
-        boolean thirdPerson = !firstPerson;
-        boolean shouldCancel = switch (stack.getItem()) {
-            case ShieldItem ignored: {
-                EntityOption option = AdvantimationsConfig.getInstance().cancelShieldAnimation;
-                yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
-            }
-            case BowItem ignored: {
-                EntityOption option = AdvantimationsConfig.getInstance().cancelBowArrowModel;
-                yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
-            }
-            case CrossbowItem ignored: {
-                EntityOption option = AdvantimationsConfig.getInstance().cancelCrossbowArrowModel;
-                yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
-            }
-            case TridentItem ignored: {
-                EntityOption option = AdvantimationsConfig.getInstance().cancelTridentSpearAnimation;
-                yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
-            }
-            case InstrumentItem ignored: {
-                EntityOption option = AdvantimationsConfig.getInstance().cancelHornTootAnimation;
-                yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
-            }
-            default: {
-                yield !original;
-            }
-        };
-        return !shouldCancel;
+        if (AdvantimationsConfig.getInstance().enabled) {
+            boolean firstPerson = displayContext.firstPerson();
+            boolean thirdPerson = !firstPerson;
+            boolean shouldCancel = switch (stack.getItem()) {
+                case ShieldItem ignored: {
+                    EntityOption option = AdvantimationsConfig.getInstance().cancelShieldAnimation;
+                    yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
+                }
+                case BowItem ignored: {
+                    EntityOption option = AdvantimationsConfig.getInstance().cancelBowArrowModel;
+                    yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
+                }
+                case CrossbowItem ignored: {
+                    EntityOption option = AdvantimationsConfig.getInstance().cancelCrossbowArrowModel;
+                    yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
+                }
+                case TridentItem ignored: {
+                    EntityOption option = AdvantimationsConfig.getInstance().cancelTridentSpearAnimation;
+                    yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
+                }
+                case InstrumentItem ignored: {
+                    EntityOption option = AdvantimationsConfig.getInstance().cancelHornTootAnimation;
+                    yield (option.shouldApplyInFirstPerson() && firstPerson) || (option.getThirdPersonResult(entity, !original, true) && thirdPerson);
+                }
+                default: {
+                    yield !original;
+                }
+            };
+            return !shouldCancel;
+        }
+        return original;
     }
 }

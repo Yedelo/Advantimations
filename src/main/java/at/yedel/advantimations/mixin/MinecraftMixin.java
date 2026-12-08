@@ -21,12 +21,18 @@ public abstract class MinecraftMixin {
     //~ if >= 26.3 'Lnet/minecraft/client/renderer/ItemInHandRenderer;itemUsed(Lnet/minecraft/world/InteractionHand;)V' -> 'Lnet/minecraft/client/player/LocalPlayer;itemUsed(Lnet/minecraft/world/InteractionHand;)V', 'ItemInHandRenderer' -> 'LocalPlayer' {
     @WrapWithCondition(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;itemUsed(Lnet/minecraft/world/InteractionHand;)V", ordinal = 0))
     private boolean advantimations$cancelBlockInteractResets(LocalPlayer instance, InteractionHand hand) {
-        return !AdvantimationsConfig.getInstance().cancelBlockInteractResets.shouldApplyInFirstPerson();
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return !AdvantimationsConfig.getInstance().cancelBlockInteractResets.shouldApplyInFirstPerson();
+        }
+        return true;
     }
 
     @WrapWithCondition(method = "startUseItem", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;itemUsed(Lnet/minecraft/world/InteractionHand;)V", ordinal = 1))
     private boolean advantimations$cancelItemInteractResets(LocalPlayer instance, InteractionHand hand) {
-        return !AdvantimationsConfig.getInstance().cancelItemInteractResets.shouldApplyInFirstPerson();
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return !AdvantimationsConfig.getInstance().cancelItemInteractResets.shouldApplyInFirstPerson();
+        }
+        return true;
     }
     //~}
 }

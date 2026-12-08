@@ -23,7 +23,10 @@ public abstract class FirstPersonHandsAndItemsMixin {
         at = @At(value = "INVOKE", target = "Lnet/minecraft/client/player/LocalPlayer;getItemSwapScale(F)F")
     )
     private float advantimations$cancelAttackCooldownResets(float original) {
-        return AdvantimationsConfig.getInstance().cancelAttackCooldownResets.getFirstPersonResult(original, 1F);
+        if (AdvantimationsConfig.getInstance().enabled) {
+            return AdvantimationsConfig.getInstance().cancelAttackCooldownResets.getFirstPersonResult(original, 1F);
+        }
+        return original;
     }
 
     @Inject(
@@ -31,7 +34,7 @@ public abstract class FirstPersonHandsAndItemsMixin {
         at = @At("HEAD"), cancellable = true
     )
     private void advantimations$cancelSlotSwappingResets(ItemStack currentlyVisibleItem, ItemStack expectedItem, LocalPlayer player, CallbackInfoReturnable<Boolean> cir) {
-        if (AdvantimationsConfig.getInstance().cancelSlotSwappingResets.shouldApplyInFirstPerson()) {
+        if (AdvantimationsConfig.getInstance().enabled && AdvantimationsConfig.getInstance().cancelSlotSwappingResets.shouldApplyInFirstPerson()) {
             cir.setReturnValue(true);
         }
     }
