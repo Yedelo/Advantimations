@@ -14,7 +14,7 @@ plugins {
 	id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
 }
 
-loomx.loomVersion = "1.16-SNAPSHOT"
+loomx.loomVersion = "1.19-SNAPSHOT"
 
 stonecutter {
 	create(rootProject) {
@@ -22,10 +22,10 @@ stonecutter {
 			version("$versionString-$loader", versionString).buildscript("build.$loader.gradle.kts")
 		}
 
-		for (versionString in listOf("1.21.11", "26.1", "26.2", "26.3")) {
+		for (versionString in listOf("1.21.11", "26.1", "26.2", "26.3", "26.4")) {
 			registerProject(versionString, "fabric")
 		}
 		registerProject("26.1", "neoforge")
-		vcsVersion = "26.3-fabric"
+		vcsVersion = "26.4-fabric"
 	}
 }

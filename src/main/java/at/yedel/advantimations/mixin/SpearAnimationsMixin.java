@@ -40,7 +40,7 @@ public abstract class SpearAnimationsMixin {
     }
 
     @Inject(method = "firstPersonAttack", at = @At("HEAD"), cancellable = true)
-    private static void advantimations$cancelSpearAnimation(float f, PoseStack poseStack, int i, HumanoidArm arm, CallbackInfo ci) {
+    private static void advantimations$cancelSpearAnimation(CallbackInfo ci) {
         if (AdvantimationsConfig.getInstance().enabled && AdvantimationsConfig.getInstance().cancelSpearAnimation.shouldApplyInFirstPerson()) ci.cancel();
     }
 }
