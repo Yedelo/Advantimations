@@ -52,7 +52,7 @@ public abstract class HumanoidModelMixin {
 
     //? if >= 26.3 {
     @WrapOperation(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/effects/SpearAnimations;thirdPersonAttackHand(Lnet/minecraft/client/model/HumanoidModel;FLnet/minecraft/world/entity/HumanoidArm;)V"))
-    private <T extends HumanoidRenderState> void advantimations$cancelSpearAnimation(HumanoidModel<T> model, float animation, HumanoidArm arm, Operation<Void> original, @Local(argsOnly = true, name = "state") HumanoidRenderState state) {
+    private <T extends HumanoidRenderState> void advantimations$cancelSpearAnimation(HumanoidModel<T> model, float animation, HumanoidArm arm, Operation<Void> original, @Local HumanoidRenderState state) {
     //?} else {
     /*@WrapOperation(method = "setupAttackAnimation", at = @At(value = "INVOKE", target = "Lnet/minecraft/client/model/effects/SpearAnimations;thirdPersonAttackHand(Lnet/minecraft/client/model/HumanoidModel;Lnet/minecraft/client/renderer/entity/state/HumanoidRenderState;)V"))
     private <T extends HumanoidRenderState> void advantimations$cancelSpearAnimation(HumanoidModel humanoidModel, HumanoidRenderState state, Operation<Void> original) {
