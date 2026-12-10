@@ -22,10 +22,10 @@ stonecutter {
 			version("$versionString-$loader", versionString).buildscript("build.$loader.gradle.kts")
 		}
 
-		for (versionString in listOf("1.21.11", "26.1", "26.2", "26.3", "26.4")) {
+		for (versionString in listOf("1.21.11", "26.1", "26.2", "26.3")) {
 			registerProject(versionString, "fabric")
 		}
 		registerProject("26.1", "neoforge")
-		vcsVersion = "26.4-fabric"
+		vcsVersion = "26.3-fabric"
 	}
 }

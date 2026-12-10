@@ -125,6 +125,12 @@ publishMods {
 
 		requires("yacl")
 	}
+
+
+	github {
+		accessToken.set(providers.environmentVariable("GITHUB_TOKEN"))
+		parent(project(":").tasks.named("publishGithub"))
+	}
 }
 
 java {
