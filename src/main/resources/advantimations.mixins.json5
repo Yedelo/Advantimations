@@ -20,6 +20,7 @@
     "SpearAnimationsMixin",
     "UseCycleMixin"
   ],
+  "plugin": "at.yedel.advantimations.mixin.AdvantimationsMixinPlugin",
   // hello comment
   /* multiline comment */
   "injectors": {
