@@ -4,15 +4,23 @@ package at.yedel.advantimations.mixin;
 
 import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
+import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
+import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
+
+import java.util.List;
+import java.util.Set;
 
 
 
 public class AdvantimationsMixinPlugin implements IMixinConfigPlugin {
-    private static final String[] disabledMixins;
+    private static String[] disabledMixins = {};
 
     static {
-        disabledMixins = System.getProperty("advantimations.disable").split(",");
+        String disabledMixinsProperty = System.getProperty("advantimations.disable");
+        if (disabledMixinsProperty != null) {
+            disabledMixins = disabledMixinsProperty.split(",");
+        }
     }
 
     private final Logger LOGGER = LogManager.getLogger();
