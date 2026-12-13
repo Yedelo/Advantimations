@@ -1,4 +1,4 @@
-## **2.2.0**
+## **2.2.1**
 
-- Add 26.4 support
-- Drop 1.21.4-1.21.10 support
+- Fixed Cancel Crossbow Animation mixin targetting both `isUsingItem`'s, overriding other mods' mixins to the second one
+- Added a mixin config plugin, mixins can be disabled with `-Dadvantimations.disable=<part of mixin name>` in JVM arguments
